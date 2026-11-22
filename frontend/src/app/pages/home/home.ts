@@ -1,19 +1,59 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+import { FormsModule, NgForm } from '@angular/forms';
 import { map } from 'rxjs';
+
+export interface GenerateRecipeResponse {
+  recipe: string; timestamp: string;
+}
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './home.html',
-  styleUrl: './home.css',
+  styleUrls: ['./home.css'],
 })
 export class Home {
   private route = inject(ActivatedRoute);
+  readonly culinaryTraditions: string[] = [
+    "South-East Asian", "East Asian", "Middle Eastern", "Central Asian", "South Asian (Desi)",
+    "Mediterranean", "Eastern European", "Central European", "Northern European",
+    "Western (Western Europe and North America)", "West African", "East African", "Central African",
+    "South African", "Mexican", "Central American", "Carribean", "South American"
+  ];
+
+  selectedTradition: string = '';
+  traditionSelected: boolean = false;
+  submitted: boolean = false;
 
   name = toSignal(
     this.route.queryParamMap.pipe(map(q => q.get("user") ?? "")),
     { initialValue: "" }
   );
+
+  onSelectTradition(e: Event) {
+    const input = (e.target as HTMLInputElement);
+    const value = input.value.trim();
+
+    for (const tradition of this.culinaryTraditions) {
+      if (tradition.toUpperCase() === value.toUpperCase())
+      {
+        this.selectedTradition = value;
+        input.value = value;
+        input.readOnly = true;
+      }
+    }
+  }
+
+  generateRecipe(form: NgForm): void {
+    this.submitted = true;
+
+    if (!this.culinaryTraditions.includes(this.selectedTradition)) {
+      this.traditionSelected = false;
+      return;
+    }
+
+    this.traditionSelected = true;
+  }
 }

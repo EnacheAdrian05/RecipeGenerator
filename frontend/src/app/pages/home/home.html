@@ -1,1 +1,23 @@
-<p>home works!</p>
+<div class="content">
+    <form #recipeForm="ngForm" (submit)="generateRecipe(recipeForm)">
+        <textarea id="ingredients" name="ingredients"
+            placeholder="Write your ingredients, separated by commas..." autofocus></textarea>
+        <div class="inline">
+            <input type="search" id="tradition" name="tradition"
+                (change)="onSelectTradition($event)"
+                [attr.list]="traditionSelected ? null : 'traditions-list'"
+                [readOnly]="traditionSelected"
+                [class.invalid]="submitted && !traditionSelected"
+                placeholder="Pick a culinary tradition..."
+                ngModel required/>
+            <datalist id="traditions-list">
+                @for (tradition of culinaryTraditions; track tradition) {
+                    <option [value]="tradition"></option>
+                }
+            </datalist>
+
+            <button type="submit" class="submit">Generate a new recipe!</button>
+        </div>
+    </form>
+    <textarea id="recipe" name="recipe" disabled></textarea>
+</div>
