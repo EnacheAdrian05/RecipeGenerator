@@ -21,7 +21,8 @@ public class GenerateRecipeController {
                description = "Generate a recipe in accordance with user allergies, " +
                        "dietary restrictions, desired cultural region and available ingredients.")
     @ApiResponse(responseCode = "200",
-                description = "The generated recipe and response timestamp, wrapped in a JSON")
+                description = "A valid cooking recipe, " +
+                        "taking into account the aforementioned constraints.")
     @GetMapping
     public GenerateRecipeApiResponse generate(GenerateRecipeRequest req) {
         return null;
