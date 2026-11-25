@@ -2,9 +2,14 @@ package com.recipegen.backend.GenerateRecipe;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @SuppressWarnings("unused")
 @RestController
@@ -19,13 +24,26 @@ public class GenerateRecipeController {
 
     @Operation(summary = "Generate recipe",
                description = "Generate a recipe in accordance with user allergies, " +
-                       "dietary restrictions, desired cultural region and available ingredients.")
+                       "dietary restrictions, desired culinary tradition and available ingredients.")
     @ApiResponse(responseCode = "200",
                 description = "A valid cooking recipe, " +
-                        "taking into account the aforementioned constraints.")
+                        "taking into account the eventual constraints.")
     @GetMapping
-    public GenerateRecipeApiResponse generate(GenerateRecipeRequest req) {
-        return null;
+    public ResponseEntity<?> generateRecipe(
+            GenerateRecipeRequest req) {
+        String recipe = this.recipeService.generateRecipe(
+                req.userName(), req.culinaryTradition(), req.ingredients()
+        );
+        if (recipe == null) {
+            Map<String, Object> res = new LinkedHashMap<>();
+            res.put("error", "Could not generate recipe: insufficient data!");
+            res.put("timestamp", Instant.now());
+            return ResponseEntity.badRequest().body(res);
+        }
+
+        return ResponseEntity.ok(new GenerateRecipeApiResponse(
+                recipe, Instant.now()
+        ));
     }
 
 }

@@ -70,8 +70,7 @@ public class User {
     }
 
     public void setName(String name) {
-        if (name == null || name.isBlank()
-                || name.length() > 64) {
+        if (name.isBlank() || name.length() > 64) {
             throw new IllegalArgumentException("Invalid name!");
         }
 

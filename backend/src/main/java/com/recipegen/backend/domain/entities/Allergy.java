@@ -36,7 +36,7 @@ public class Allergy {
 
     public Allergy(String name) {
         this.id = Generators.timeBasedEpochGenerator().generate();
-        if (name == null || name.isBlank() || name.length() > 128) {
+        if (name.isBlank() || name.length() > 128) {
             throw new IllegalArgumentException("Invalid name!");
         }
 
