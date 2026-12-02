@@ -1,6 +1,7 @@
 package com.recipegen.backend.GenerateRecipe;
 
 import com.recipegen.backend.domain.interfaces.IUser;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -9,12 +10,28 @@ import java.util.Set;
 @Service
 public class GenerateRecipeService {
     private static final String
-            request = "Write a simple and easy to follow cooking recipe.";
+            request = """
+            Write a simple and easy to follow cooking recipe.\
+            
+            Include total cooking time, temperatures and explanations\
+            for cooking term which may be difficult for beginner home cooks.""";
+    private static final String
+            clarifications = """
+            
+            Aside from complementary seasoning and cooking oil,\
+            do not add more than two additional ingredients\
+            
+            Refer to steps by their action, not by number.\
+            
+            For ingredients which need prior heating \
+            give visual and sensory cues for doneness""";
     private final IUser userPort;
+    private final ChatClient chatClient;
 
     public GenerateRecipeService
-            (IUser userPort) {
+            (IUser userPort, ChatClient.Builder chatClientBuilder) {
         this.userPort = userPort;
+        this.chatClient = chatClientBuilder.build();
     }
 
     public String generateRecipe(
@@ -41,24 +58,24 @@ public class GenerateRecipeService {
         String culinaryTraditionSpec
                 = "\nThe dish should be inspired by " + culinaryTradition + "cuisine.";
         String prompt;
-
         prompt = request + ingredientsList + culinaryTraditionSpec;
 
-        if (!userName.isBlank()) {
+        if (userName != null && !userName.isBlank()) {
             Set<String> allergies = this.userPort
                     .getAllergies(userName);
-            String allergyList = "";
+            String allergySection = "";
 
             if (!allergies.isEmpty()) {
                 sb.setLength(0);
-                sb.append("\nI have the following allergies: ");
+                sb.append("\nI have allergies to the following: ");
 
                 for (String allergy: allergies) {
                     String s = allergy + "; ";
                     sb.append(s);
                 }
 
-                allergyList = sb.toString();
+                sb.append("\nDo not suggest ingredients which can trigger my allergies.");
+                allergySection = sb.toString();
             }
 
             Set<String> dietaryRestrictions = this
@@ -77,10 +94,13 @@ public class GenerateRecipeService {
                 dietaryRestrictionsList = sb.toString();
             }
 
-            prompt += allergyList + dietaryRestrictionsList;
+            prompt += allergySection + dietaryRestrictionsList;
         }
 
-        // TODO: Find a suitable model. For now we return `null`
-        return null;
+        prompt += clarifications;
+        return this.chatClient
+                .prompt()
+                .user(prompt)
+                .call().content();
     }
 }

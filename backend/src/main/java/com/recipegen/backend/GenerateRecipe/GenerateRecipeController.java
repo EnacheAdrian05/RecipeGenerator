@@ -3,7 +3,8 @@ package com.recipegen.backend.GenerateRecipe;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,9 +29,9 @@ public class GenerateRecipeController {
     @ApiResponse(responseCode = "200",
                 description = "A valid cooking recipe, " +
                         "taking into account the eventual constraints.")
-    @GetMapping
+    @PostMapping
     public ResponseEntity<?> generateRecipe(
-            GenerateRecipeRequest req) {
+            @RequestBody GenerateRecipeRequest req) {
         String recipe = this.recipeService.generateRecipe(
                 req.userName(), req.culinaryTradition(), req.ingredients()
         );
