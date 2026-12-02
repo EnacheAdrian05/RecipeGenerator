@@ -43,9 +43,9 @@ export interface CategoryRestrictions {
   styleUrls: ['../auth.css', './register.css'],
 })
 export class Register implements OnInit {
-  private readonly getAllergiesUrl = `${environment.apiUrl}/allergies`;
-  private readonly getRestrictionsUrl = `${environment.apiUrl}/dietary-restrictions`;
-  private readonly registerUrl = `${environment.apiUrl}/register`;
+  private readonly getAllergiesUrl: string = `${environment.apiUrl}/allergies`;
+  private readonly getRestrictionsUrl: string = `${environment.apiUrl}/dietary-restrictions`;
+  private readonly registerUrl: string = `${environment.apiUrl}/register`;
   private http = inject(HttpClient);
   private router = inject(Router);
 

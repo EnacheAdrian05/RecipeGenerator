@@ -1,5 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { environment } from '../../../environments/environment.development';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { map } from 'rxjs';
@@ -16,6 +17,7 @@ export interface GenerateRecipeResponse {
 })
 export class Home {
   private route = inject(ActivatedRoute);
+  private readonly url: string = `${environment}/generate`;
   readonly culinaryTraditions: string[] = [
     "South-East Asian", "East Asian", "Middle Eastern", "Central Asian", "South Asian (Desi)",
     "Mediterranean", "Eastern European", "Central European", "Northern European",
