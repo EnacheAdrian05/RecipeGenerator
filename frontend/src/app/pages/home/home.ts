@@ -5,6 +5,17 @@ import { ActivatedRoute } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { map } from 'rxjs';
 
+export interface Ingredient {
+  name: string;
+  quantity: string;
+}
+
+export interface GenerateRecipeRequest {
+  username: string | null;
+  culinaryTradition: string;
+  ingredients: Ingredient[];
+}
+
 export interface GenerateRecipeResponse {
   recipe: string; timestamp: string;
 }
