@@ -1,8 +1,8 @@
 package com.recipegen.backend.GenerateRecipe;
 
-import java.util.Map;
+import java.util.List;
 
 public record GenerateRecipeRequest
         (String userName, String culinaryTradition,
-         Map<String, String> ingredients) {
+         List<IngredientDTO> ingredients) {
 }

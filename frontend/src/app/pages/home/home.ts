@@ -30,7 +30,7 @@ export interface GenerateRecipeResponse {
 export class Home {
   private route = inject(ActivatedRoute);
   private http = inject(HttpClient);
-  private readonly url: string = `${environment}/generate`;
+  private readonly url: string = `${environment.apiUrl}/generate`;
   private readonly QUANTITY = [
     String.raw`\d+(?:[./]\d+)?`,
     'a few', 'a pinch', 'a dash', 'a bit', 'a handful',

@@ -4,7 +4,7 @@ import com.recipegen.backend.domain.interfaces.IUser;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -36,7 +36,7 @@ public class GenerateRecipeService {
 
     public String generateRecipe(
             String userName, String culinaryTradition,
-            Map<String, Object> ingredients) {
+            List<IngredientDTO> ingredients) {
         if (ingredients.isEmpty()) {
             return null;
         }
@@ -48,9 +48,9 @@ public class GenerateRecipeService {
         StringBuilder sb = new StringBuilder();
         sb.append("\nHere are the ingredients: ");
 
-        for (String name: ingredients.keySet()) {
-            String s = ingredients.get(name).toString() +
-                    " of " + name + "; ";
+        for (IngredientDTO ingredient: ingredients) {
+            String s = ingredient.quantity() +
+                    " of " + ingredient.name() + "; ";
             sb.append(s);
         }
 
