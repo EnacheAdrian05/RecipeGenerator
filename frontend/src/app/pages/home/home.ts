@@ -4,6 +4,7 @@ import { environment } from '../../../environments/environment.development';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { map } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 export interface Ingredient {
   name: string;
@@ -28,15 +29,18 @@ export interface GenerateRecipeResponse {
 })
 export class Home {
   private route = inject(ActivatedRoute);
+  private http = inject(HttpClient);
   private readonly url: string = `${environment}/generate`;
-  private readonly QUANTITY = String.raw`\d+(?:[./]\d+)?|a|an|half|one|two|three|four|five|six|seven|eight|nine|ten|
-                              a few|a pinch|a dash|a bit|a handful`;
-  private readonly ITEM =
-    String.raw`(?:${this.QUANTITY})\s+[A-Za-z][\w .'’/]*`;
-
+  private readonly QUANTITY = [
+    String.raw`\d+(?:[./]\d+)?`,
+    'a few', 'a pinch', 'a dash', 'a bit', 'a handful',
+    'a', 'an', 'half', 'one', 'two', 'three', 'four', 'five',
+    'six', 'seven', 'eight', 'nine', 'ten',
+  ].join('|');
   private readonly UNIT =
     String.raw`(?:cups?|g|grams?|kg|ml|l|tbsp|tsp|oz|lb|pinch|dash|handful|cloves?|slices?|cans?|bunch(?:es)?|sticks?)`;
-
+  private readonly ITEM =
+    String.raw`(?:${this.QUANTITY})\s+(?:(?:${this.UNIT})\s+(?:of\s+)?)?[A-Za-z][\w .'’/]*`;
   private readonly ITEM_NAMED =
     String.raw`(?<quantity>${this.QUANTITY})\s+(?:(?<unit>${this.UNIT})\s+(?:of\s+)?)?(?<name>[A-Za-z][\w .'’/]*)`;
 
@@ -55,6 +59,7 @@ export class Home {
   traditionSelected: boolean = false;
   submitted: boolean = false;
   ingredients: Ingredient[] = [];
+  recipe: string = "";
 
   name = toSignal(
     this.route.queryParamMap.pipe(map(q => q.get("user") ?? "")),
@@ -62,16 +67,20 @@ export class Home {
   );
 
   onSelectTradition(e: Event) {
-    const input = (e.target as HTMLInputElement);
+    const input = e.target as HTMLInputElement;
     const value = input.value.trim();
-
-    for (const tradition of this.culinaryTraditions) {
-      if (tradition.toUpperCase() === value.toUpperCase())
-      {
-        this.selectedTradition = value;
-        input.value = value;
-        input.readOnly = true;
-      }
+    const match = this.culinaryTraditions.find(
+      t => t.toUpperCase() === value.toUpperCase()
+    );
+    if (match) {
+      this.selectedTradition = match; 
+      input.value = match;
+      input.readOnly = true;
+    } 
+    
+    else {
+      this.selectedTradition = '';
+      input.readOnly = false;
     }
   }
 
@@ -101,13 +110,22 @@ export class Home {
 
     this.traditionSelected = true;
     this.ingredients = this.parseIngredients(form.value.ingredients);
-    
+    this.recipe = "Loading recipe...";
+
     const body: GenerateRecipeRequest = {
       userName: this.name() || null,
       culinaryTradition: this.selectedTradition,
       ingredients: this.ingredients
     };
 
-    console.log(body)
+    this.http
+      .post<GenerateRecipeResponse>(this.url, body)
+      .subscribe({
+        next: (res) => { this.recipe = res.recipe; },
+        error: (err) => {
+          console.error(err);
+          this.recipe = 'Failed to generate recipe. Please try again.';
+        },
+      });
   }
 }
