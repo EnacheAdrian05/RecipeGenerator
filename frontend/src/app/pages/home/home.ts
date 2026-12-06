@@ -35,6 +35,12 @@ export class Home {
     "Western (Western Europe and North America)", "West African", "East African", "Central African",
     "South African", "Mexican", "Central American", "Carribean", "South American"
   ];
+  private readonly QUANTITY = String.raw`\d+(?:[./]\d+)?'|a|an|half|one|two|three|four|five|six|seven|eight|nine|ten|
+                              a few|a pinch|a dash|a bit|a handful`
+  readonly ingredientsPattern = new RegExp(
+    String.raw`^\s*(${this.QUANTITY})\s+[A-Za-z][\w .'’/]*
+    (\s*,\s*(${this.QUANTITY})\s+[A-Za-z][\w .'’/]*)*\s*$`
+  )
 
   selectedTradition: string = '';
   traditionSelected: boolean = false;

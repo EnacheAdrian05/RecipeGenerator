@@ -1,7 +1,10 @@
 <div class="content">
     <form #recipeForm="ngForm" (submit)="generateRecipe(recipeForm)">
         <textarea id="ingredients" name="ingredients"
-            placeholder="Write your ingredients, separated by commas..." autofocus></textarea>
+            placeholder="Write your ingredients, separated by commas..." 
+            [pattern]="ingredientsPattern.source"
+            autofocus ngModel required>
+        </textarea>
         <div class="inline">
             <input type="search" id="tradition" name="tradition"
                 (change)="onSelectTradition($event)"
