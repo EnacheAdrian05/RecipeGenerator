@@ -2,7 +2,7 @@
     <form #recipeForm="ngForm" (submit)="generateRecipe(recipeForm)">
         <textarea id="ingredients" name="ingredients"
             placeholder="Write your ingredients, separated by commas..." 
-            [pattern]="ingredientsPattern.source"
+            [pattern]="ingredientsPattern"
             autofocus ngModel required>
         </textarea>
         <div class="inline">

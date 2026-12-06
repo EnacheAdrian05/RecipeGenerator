@@ -12,16 +12,14 @@
     align-items: center;
 }
 
-textarea {
-    resize: none;
-}
-
 form textarea {
+    resize: none;
     font-size: 1.1rem;
     text-wrap: wrap;
     padding: 0.2rem;
     width: 40vw;
     height: 30vh;
+    overflow-y: auto;
 }
 
 .inline {

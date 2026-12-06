@@ -11,7 +11,7 @@ export interface Ingredient {
 }
 
 export interface GenerateRecipeRequest {
-  username: string | null;
+  userName: string | null;
   culinaryTradition: string;
   ingredients: Ingredient[];
 }
@@ -29,22 +29,32 @@ export interface GenerateRecipeResponse {
 export class Home {
   private route = inject(ActivatedRoute);
   private readonly url: string = `${environment}/generate`;
+  private readonly QUANTITY = String.raw`\d+(?:[./]\d+)?|a|an|half|one|two|three|four|five|six|seven|eight|nine|ten|
+                              a few|a pinch|a dash|a bit|a handful`;
+  private readonly ITEM =
+    String.raw`(?:${this.QUANTITY})\s+[A-Za-z][\w .'’/]*`;
+
+  private readonly UNIT =
+    String.raw`(?:cups?|g|grams?|kg|ml|l|tbsp|tsp|oz|lb|pinch|dash|handful|cloves?|slices?|cans?|bunch(?:es)?|sticks?)`;
+
+  private readonly ITEM_NAMED =
+    String.raw`(?<quantity>${this.QUANTITY})\s+(?:(?<unit>${this.UNIT})\s+(?:of\s+)?)?(?<name>[A-Za-z][\w .'’/]*)`;
+
   readonly culinaryTraditions: string[] = [
     "South-East Asian", "East Asian", "Middle Eastern", "Central Asian", "South Asian (Desi)",
     "Mediterranean", "Eastern European", "Central European", "Northern European",
     "Western (Western Europe and North America)", "West African", "East African", "Central African",
     "South African", "Mexican", "Central American", "Carribean", "South American"
   ];
-  private readonly QUANTITY = String.raw`\d+(?:[./]\d+)?'|a|an|half|one|two|three|four|five|six|seven|eight|nine|ten|
-                              a few|a pinch|a dash|a bit|a handful`
-  readonly ingredientsPattern = new RegExp(
-    String.raw`^\s*(${this.QUANTITY})\s+[A-Za-z][\w .'’/]*
-    (\s*,\s*(${this.QUANTITY})\s+[A-Za-z][\w .'’/]*)*\s*$`
-  )
+  readonly ingredientsPattern =
+    String.raw`^\s*${this.ITEM}(\s*,\s*${this.ITEM})*\s*$`;
+
+  private readonly itemRegex = new RegExp(this.ITEM_NAMED, 'g');
 
   selectedTradition: string = '';
   traditionSelected: boolean = false;
   submitted: boolean = false;
+  ingredients: Ingredient[] = [];
 
   name = toSignal(
     this.route.queryParamMap.pipe(map(q => q.get("user") ?? "")),
@@ -65,6 +75,22 @@ export class Home {
     }
   }
 
+  parseIngredients(rawString: string): Ingredient[] {
+    const result: Ingredient[] = [];
+    this.itemRegex.lastIndex = 0;
+
+    for (const m of rawString.matchAll(this.itemRegex)) {
+      const g = m.groups!;
+      const unit = (g['unit'] ?? '').trim();
+      const name = g['name'].trim();
+      result.push({
+        name,
+        quantity: unit ? `${g['quantity']} ${unit}` : g['quantity'].trim(),
+      });
+    }
+    return result;
+  }
+
   generateRecipe(form: NgForm): void {
     this.submitted = true;
 
@@ -74,5 +100,14 @@ export class Home {
     }
 
     this.traditionSelected = true;
+    this.ingredients = this.parseIngredients(form.value.ingredients);
+    
+    const body: GenerateRecipeRequest = {
+      userName: this.name() || null,
+      culinaryTradition: this.selectedTradition,
+      ingredients: this.ingredients
+    };
+
+    console.log(body)
   }
 }
