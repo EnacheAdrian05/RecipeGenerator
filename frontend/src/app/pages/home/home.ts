@@ -74,13 +74,13 @@ export class Home {
     );
     if (match) {
       this.selectedTradition = match; 
+      this.traditionSelected = true;
       input.value = match;
-      input.readOnly = true;
     } 
     
     else {
       this.selectedTradition = '';
-      input.readOnly = false;
+      this.traditionSelected = false;
     }
   }
 

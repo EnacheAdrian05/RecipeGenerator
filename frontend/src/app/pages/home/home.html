@@ -1,4 +1,5 @@
 <div class="content">
+    @if (!submitted) {
     <form #recipeForm="ngForm" (submit)="generateRecipe(recipeForm)">
         <textarea id="ingredients" name="ingredients"
             placeholder="Write your ingredients, separated by commas..." 
@@ -9,7 +10,6 @@
             <input type="search" id="tradition" name="tradition"
                 (change)="onSelectTradition($event)"
                 [attr.list]="traditionSelected ? null : 'traditions-list'"
-                [readOnly]="traditionSelected"
                 [class.invalid]="submitted && !traditionSelected"
                 placeholder="Pick a culinary tradition..."
                 ngModel required/>
@@ -19,8 +19,15 @@
                 }
             </datalist>
 
-            <button type="submit" class="submit">Generate a new recipe!</button>
+            <button type="submit" class="submit"
+                [disabled]="!traditionSelected">
+                Generate a new recipe!
+            </button>
         </div>
     </form>
-    <textarea id="recipe" name="recipe" disabled [value]="recipe"></textarea>
+    }
+    
+    @else {
+        <textarea id="recipe" name="recipe" disabled [value]="recipe"></textarea>
+    }
 </div>
