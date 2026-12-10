@@ -41,7 +41,6 @@ public class GenerateRecipeController {
             res.put("timestamp", Instant.now());
             return ResponseEntity.badRequest().body(res);
         }
-
         return ResponseEntity.ok(new GenerateRecipeApiResponse(
                 recipe, Instant.now()
         ));

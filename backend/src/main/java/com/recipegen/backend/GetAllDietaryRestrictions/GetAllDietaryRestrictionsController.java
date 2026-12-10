@@ -32,7 +32,6 @@ public class GetAllDietaryRestrictionsController {
         List<DietaryRestriction> restrictions = this
                 .restrictionsService
                 .getAllDietaryRestrictions();
-
         return new GetAllDietaryRestrictionsApiResponse
                 (restrictions, Instant.now());
     }

@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * An allergy has its unique name
+ * An allergy has a unique name
  * and is identified by a unique ID.
  */
 @SuppressWarnings("unused")

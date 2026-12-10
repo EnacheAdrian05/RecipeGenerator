@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * A user has its own unique name, email and password hash,
+ * A user has a unique name, email and password hash,
  * and is identified by a unique ID.<br/>
  * Evidently, a user can have multiple allergies and dietary restrictions,
  * which themselves can be associated to multiple distinct users.

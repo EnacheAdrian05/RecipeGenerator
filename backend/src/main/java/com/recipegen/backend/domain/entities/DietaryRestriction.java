@@ -15,7 +15,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * A dietary restriction has its distinct name
+ * A dietary restriction has a distinct name
  * and is identified by a unique ID.
  */
 @SuppressWarnings("unused")

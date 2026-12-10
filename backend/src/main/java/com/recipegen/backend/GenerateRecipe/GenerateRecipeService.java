@@ -47,7 +47,6 @@ public class GenerateRecipeService {
 
         StringBuilder sb = new StringBuilder();
         sb.append("\nHere are the ingredients: ");
-
         for (IngredientDTO ingredient: ingredients) {
             String s = ingredient.quantity() +
                     " of " + ingredient.name() + "; ";
@@ -59,16 +58,13 @@ public class GenerateRecipeService {
                 = "\nThe dish should be inspired by " + culinaryTradition + "cuisine.";
         String prompt;
         prompt = request + ingredientsList + culinaryTraditionSpec;
-
         if (userName != null && !userName.isBlank()) {
             Set<String> allergies = this.userPort
                     .getAllergies(userName);
             String allergySection = "";
-
             if (!allergies.isEmpty()) {
                 sb.setLength(0);
                 sb.append("\nI have allergies to the following: ");
-
                 for (String allergy: allergies) {
                     String s = allergy + "; ";
                     sb.append(s);
@@ -81,11 +77,9 @@ public class GenerateRecipeService {
             Set<String> dietaryRestrictions = this
                     .userPort.getRestrictions(userName);
             String dietaryRestrictionsList = "";
-
             if (!dietaryRestrictions.isEmpty()) {
                 sb.setLength(0);
                 sb.append("\nTake into account the following dietary restrictions: ");
-
                 for (String restriction: dietaryRestrictions) {
                     String s = restriction + "; ";
                     sb.append(s);
@@ -96,7 +90,6 @@ public class GenerateRecipeService {
 
             prompt += allergySection + dietaryRestrictionsList;
         }
-
         prompt += clarifications;
         return this.chatClient
                 .prompt()

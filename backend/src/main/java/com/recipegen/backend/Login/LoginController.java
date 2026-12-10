@@ -60,7 +60,6 @@ public class LoginController {
 
         res.put("logged", true);
         res.put("timestamp", Instant.now());
-
         return ResponseEntity.ok(res);
     }
 }

@@ -59,14 +59,12 @@ public class RegisterController {
             res.put("registered", false);
             res.put("error", "A user with this name already exists");
             res.put("timestamp", Instant.now());
-
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body(res);
         }
 
         res.put("registered", true);
         res.put("timestamp", Instant.now());
-
         return ResponseEntity.ok(res);
     }
 }
