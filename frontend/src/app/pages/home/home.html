@@ -1,4 +1,7 @@
 <div class="content">
+    @if (name() !== "") {
+        <h3>Good to see you, {{name()}}!</h3>
+    }
     @if (!submitted) {
     <form #recipeForm="ngForm" (submit)="generateRecipe(recipeForm)">
         <textarea id="ingredients" name="ingredients"
