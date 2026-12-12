@@ -1,5 +1,15 @@
-https://www.eufic.org/en/?ACT=115&path=global%2Fpdf%2Flist-of-the-14-most-common-food-allergens
+RecipeGenerator
+===============
 
-https://www.who.int/docs/default-source/wpro---documents/posters/food-safety/dietary-restrictions-infographic---digital---english-wpro.pdf
+**An full-stack web application designed for your caloric needs.**
 
-https://chaplain.yale.edu/faith-communities-at-yale/religious-eating-guide
+Using the [CulinaAI - Qwen2.5-7B](https://huggingface.co/Shlok0011/CulinaAI-Qwen2.5-7B-GGUF) model, the user can generate easy-to-follow recipes from the ingredients provided and the preferred culinary tradition of the final dish.  
+Additionally, by making an account, your allergies and dietary restrictions will be tracked, providing useful context.
+
+The source material for the allergies and restrictions can be found below:
+
++ EUFIC: [List Of The Most Common 14 Allergens](https://www.eufic.org/en/?ACT=115&path=global%2Fpdf%2Flist-of-the-14-most-common-food-allergens)
+
++ World Health Organization (Western Pacific Region): [What Should I Know About Dietary Restrictions](https://www.who.int/docs/default-source/wpro---documents/posters/food-safety/dietary-restrictions-infographic---digital---english-wpro.pdf)
+
++ Yale University (Chaplain's Office): [Religious Eating Guide](https://chaplain.yale.edu/faith-communities-at-yale/religious-eating-guide)
