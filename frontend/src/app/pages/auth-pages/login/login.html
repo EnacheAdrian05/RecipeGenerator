@@ -6,9 +6,11 @@
         <label for="password">Password</label>
         <input type="password" id="password" ngModel name="password" 
             required minlength="8" maxlength="24"/>
-        <button class="submit" type="submit">
+        <button class="submit" type="submit"
+            [disabled]="loginForm.invalid">
             Login
         </button>
     </form>
     <a routerLink="/register" class="auth-link">Don't have an account?</a>
+    <a routerLink="/" class="auth-link">Back to main page</a>
 </div>

@@ -1,7 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { environment } from '../../../environments/environment.development';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -23,7 +23,7 @@ export interface GenerateRecipeResponse {
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './home.html',
   styleUrls: ['./home.css'],
 })
@@ -98,6 +98,11 @@ export class Home {
       });
     }
     return result;
+  }
+
+  onIngredientsInput(e: Event): void {
+    const raw = (e.target as HTMLTextAreaElement).value;
+    this.ingredients = this.parseIngredients(raw);
   }
 
   generateRecipe(form: NgForm): void {

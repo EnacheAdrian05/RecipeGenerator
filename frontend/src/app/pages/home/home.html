@@ -1,19 +1,22 @@
 <div class="content">
     @if (name() !== "") {
-        <h3>Good to see you, {{name()}}!</h3>
+        <h3>Good to see you, TEST!</h3>
     }
     @if (!submitted) {
     <form #recipeForm="ngForm" (submit)="generateRecipe(recipeForm)">
         <textarea id="ingredients" name="ingredients"
+            (input)="onIngredientsInput($event)"
             placeholder="Write your ingredients, separated by commas..." 
             [pattern]="ingredientsPattern"
             autofocus ngModel required>
         </textarea>
         <div class="inline">
             <input type="search" id="tradition" name="tradition"
+                (input)="onSelectTradition($event)"
                 (change)="onSelectTradition($event)"
                 [attr.list]="traditionSelected ? null : 'traditions-list'"
                 [class.invalid]="submitted && !traditionSelected"
+                [disabled] = "ingredients.length === 0"
                 placeholder="Pick a culinary tradition..."
                 ngModel required/>
             <datalist id="traditions-list">
@@ -31,6 +34,9 @@
     }
     
     @else {
-        <textarea id="recipe" name="recipe" disabled [value]="recipe"></textarea>
+        <div id="generated-recipe">
+            <textarea name="recipe" disabled [value]="recipe"></textarea>
+            <a routerLink="/">Generate another recipe</a>
+        </div>
     }
 </div>

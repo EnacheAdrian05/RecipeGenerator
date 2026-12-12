@@ -1,9 +1,111 @@
+:root {
+  --bg:        rgb(245, 239, 230);
+  --surface:   rgb(251, 247, 240);
+  --border:    rgb(217, 203, 184);
+  --primary:   rgb(181, 83, 58);
+  --primary-h: rgb(152, 67, 45);
+  --text:      rgb(46, 42, 38);
+  --muted:     rgb(110, 101, 92);
+  --focus:     rgba(181, 83, 58, 0.25);
+}
+
+html, textarea, input, select, button {
+  font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--text);
+}
+
 html, body {
-    height: 100vh;
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
 }
 
 a {
-    text-decoration: none;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+a:hover {
+  color: var(--primary-h);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: rgb(46, 42, 38);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+input, textarea, select {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  font-size: 1.1rem;
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+textarea {
+  margin: 0;
+  resize: none;
+  overflow-y: auto;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%236E655C' d='M6 8 0 0h12z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: var(--primary);
+}
+
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.invalid {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  cursor: pointer;
+  background-color: var(--primary-h);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  background-color: var(--border);
+  color: var(--muted);
 }

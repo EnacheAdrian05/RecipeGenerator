@@ -1,14 +1,24 @@
-<header>
-    <div id="logo">
-        <img src="icon.png" alt="Icon Image"/>
-        <h1>Recipe Generator</h1>
-    </div>
-    <nav>
-        <a routerLink="/">Home</a>
-        <a routerLink="/login">Login</a>
-        <a routerLink="/login">Log out</a>
-        <a routerLink="/register">Register</a>
-        <a routerLink="/about">About</a>
-        <a routerLink="/contact">Contact</a>
-    </nav>
-</header>
+@if (!hidden) {
+    <header>
+        <div id="logo">
+            <img src="icon.png" alt="Icon Image"/>
+            <h1>Recipe Generator</h1>
+        </div>
+        <nav>
+            @if (!isCurrent("/")){
+                <a routerLink="/">Home</a>
+            }
+            <a routerLink="/login">Login</a>
+            @if (isLoggedIn) {
+                <a routerLink="/login">Log out</a>
+            }
+            <a routerLink="/register">Register</a>
+            @if (!isCurrent("/about")) {
+                <a routerLink="/about">About</a>
+            }
+            @if (!isCurrent("/contact")) {
+                <a routerLink="/contact">Contact</a>
+            }
+        </nav>
+    </header>
+}

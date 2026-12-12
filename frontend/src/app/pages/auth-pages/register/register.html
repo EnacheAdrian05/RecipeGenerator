@@ -61,9 +61,11 @@
                 </div>
             }
         </div>
-        <button class="submit" type="submit">
+        <button class="submit" type="submit"
+            [disabled]="registerForm.invalid">
             Register
         </button>
     </form>
     <a routerLink="/login" class="auth-link">Already have an account?</a>
+    <a routerLink="/" class="auth-link">Back to main page</a>
 </div>
