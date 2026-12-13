@@ -1,5 +1,6 @@
 package com.recipegen.backend.GenerateRecipe;
 
+import com.recipegen.backend.GenerateRecipe.dtos.RecipeDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.ResponseEntity;
