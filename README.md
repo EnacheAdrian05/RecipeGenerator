@@ -3,7 +3,7 @@ RecipeGenerator
 
 **An full-stack web application designed for your caloric needs.**
 
-Using the [CulinaAI - Qwen2.5-7B](https://huggingface.co/Shlok0011/CulinaAI-Qwen2.5-7B-GGUF) model, the user can generate easy-to-follow recipes from the ingredients provided and the preferred culinary tradition of the final dish.  
+Using the [Tholos-2B](https://huggingface.co/eschatialabs/Tholos-2B) model, the user can generate easy-to-follow recipes from the ingredients provided and the preferred culinary tradition of the final dish.  
 Additionally, by making an account, your allergies and dietary restrictions will be tracked, providing useful context.
 
 The source material for the allergies and restrictions can be found below:
