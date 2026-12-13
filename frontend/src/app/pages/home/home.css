@@ -50,6 +50,7 @@ form input {
 #generated-recipe textarea {
     background-image: url("./assets/recipe_output_background.png");
     background-position: center;
-    width: 40vw;
+    width: 50vw;
+    height: 50vh;
     white-space: pre-wrap;
 }
