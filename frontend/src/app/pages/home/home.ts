@@ -53,7 +53,7 @@ export class Home {
   readonly culinaryTraditions: string[] = [
     "South-East Asian", "East Asian", "Middle Eastern", "Central Asian", "South Asian (Desi)",
     "Mediterranean", "Eastern European", "Central European", "Northern European",
-    "Western (Western Europe and North America)", "West African", "East African", "Central African",
+    "Western (Western Europe, North America & Australia)", "West African", "East African", "Central African",
     "South African", "Mexican", "Central American", "Carribean", "South American"
   ];
   readonly ingredientsPattern =
