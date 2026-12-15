@@ -16,7 +16,15 @@ The source material for the allergies and restrictions can be found below:
 
 ## Features
 + **Authentication** - create and access your account to generate recipes tailored to your specific dietary restrictions and allergies;
-+ **Recipe Constraint Validation** - ingredient list is checked     <u>post-generation</u>, preventing hallucination of forbidden ingredients in the final recipe;  
++ **Recipe Constraint Validation** - ingredient list is checked <u>post-generation</u>, preventing hallucination of forbidden ingredients in the final recipe;  
 + **Responsive and PWA Frontend** - GUI adjusts to device dimensions for improved user experience;
 + **Prompt Box** - list the required ingredients, specifying the quantity for each ingredient; and include unit of measurement if needed;
 + **Dropdown Menu** - select the culinary tradition / influence the final dish should be influenced by (East Asian, Mediterranean, Western, etc.);
+
+## Flow Diagram
+
+## Tech Stack
+
+## Installation
+
+## API Documentation
