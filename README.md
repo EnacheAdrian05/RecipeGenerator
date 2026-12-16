@@ -21,11 +21,32 @@ The source material for the allergies and restrictions can be found below:
 + **Recipe Constraint Validation** - ingredient list is checked <u>post-generation</u>, preventing hallucination of forbidden ingredients in the final recipe;  
 + **Responsive and PWA Frontend** - GUI adjusts to device dimensions for improved user experience;
 + **Prompt Box** - list the required ingredients, specifying the quantity for each ingredient; and include unit of measurement if needed;
-+ **Dropdown Menu** - select the culinary tradition / influence the final dish should be influenced by (East Asian, Mediterranean, Western, etc.);
++ **Search Bar with Defined Datalist** - select the culinary tradition / influence the final dish should be influenced by (East Asian, Mediterranean, Western, etc.);
 
 
 ## Flow Diagram
+```mermaid
+flowchart TD
+    A[Open the app] --> B{Have an account?}
 
+    B -- NO --> C[Register<br/>choose userName + password]
+    C --> D[Set allergies & dietary restrictions<br/>from the curated lists]
+    D --> E[Home: prompt box]
+
+    B -- YES --> F[Log in]
+    F --> E
+
+    E --> G[Enter ingredients<br/>name + quantity, optional unit]
+    G --> H[Pick culinary tradition<br/>from the search input]
+    H --> I[Click Generate]
+
+    I --> J[Wait for the recipe model runs\ngenerate -> validate -> repair]
+    J --> K[Recipe shown:<br/>title, ingredients, steps]
+
+    K --> L{Generate another?}
+    L -- YES --> E
+    L -- NO --> M[Done]
+```
 
 ## Tech Stack
 
@@ -58,8 +79,9 @@ The source material for the allergies and restrictions can be found below:
 
 + JDK 21
 + Node 20+ and npm
-+ PostgreSQL running locally
++ MySQL running locally
 + [Ollama](https://ollama.com/download) installed and running
++ [MySQL Workbench](https://dev.mysql.com/downloads/workbench) installed
 
 ### 1. Pull and customize the model
 
@@ -95,4 +117,137 @@ curl -sf -m 60 http://localhost:11434/api/generate -d "{\"model\": \"little-thol
 
 > Note: do *not* leave an ollama run session open while using the API. An interactive session holds the runner and contends with API requests, which manifests as hangs.
 
+### 3. Backend
+
+```bash
+cd backend
+```
+
+In the `src/main/resources` directory, create a file called `application-dev.properties` with the following content:
+
+```properties
+spring.datasource.username=root
+spring.datasource.password=<your MySQL connection password>
+spring.datasource.url=jdbc:mysql://localhost:3306/db_users
+spring.ai.ollama.base-url=http://localhost:11434
+spring.ai.ollama.chat.options.model=little-tholos
+```
+
+Run the application
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+Server should run at http://localhost:[PORT]/api/v1/recipegen .
+
+### 4. Frontend
+
+```bash
+cd ../frontend
+npm install
+ng serve
+```
+
+
 ## API Documentation
+
+Once running, OpenAPI docs are available at:
++ **Swagger UI**: http://localhost:[PORT]/swagger-ui.html
+
++ **OpenAPI JSON**: http://localhost:[PORT]/v3/api-docs
+
+### Endpoints
+
+<table border="1px solid #fff" style="border-collapse: collapse; width: 100%; text-align: center">
+  <thead style="background-color: #464545">
+    <tr>
+      <th style="padding: 8px; border: 1px solid #fff; 
+      text-align: center">Method</th>
+      <th style="padding: 8px; border: 1px solid #fff;
+      text-align: center">Path</th>
+      <th style="padding: 8px; border: 1px solid #fff;
+      text-align: center">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>POST</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/auth/register</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">Create an account</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>POST</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/auth/login</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">Log in</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>GET</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/ping</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">Health check</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>GET</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/allergies</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">List all supported allergens</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>GET</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/dietary-restrictions</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">List all supported restrictions</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>GET</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/users/{userName}/allergies</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">Allergies linked to a user</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>GET</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/users/{userName}/restrictions</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">Restrictions linked to a user</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>POST</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;"><code>/generate-recipe</code></td>
+      <td style="padding: 8px; border: 1px solid #fff;">Generate a recipe</td>
+    </tr>
+  </tbody>
+</table>
+
+### `POST /generate-recipe`
+
+Request:
+```json
+{
+  "userName": "Joe",
+  "culinaryTradition": "Mediterranean",
+  "ingredients": [
+    { "name": "spaghetti", "quantity": "100 grams" },
+    { "name": "tomato sauce", "quantity": "1 cup" }
+  ]
+}
+```
+
+Response:
+```json
+{
+  "recipe": {
+    "title": "Simple Mediterranean Spaghetti",
+    "ingredients": [
+      { "name": "spaghetti", "quantity": "100 grams" },
+      { "name": "tomato sauce", "quantity": "1 cup" }
+    ],
+    "steps": ["..."]
+  },
+  "timestamp": "2026-12-13T14:00:59.444084700Z"
+}
+```
+
+## Design Notes & Limitations
+
+The model is treated as unreliable. Constraints are enforced by deterministic code after generation, not by prompt instructions alone. The prompt *steers*; the validator *guarantees*.
+
+At most **one** religious restriction per user - a product assumption (most users follow one religious dietary law). Enforced in the backend; Halal + Kosher overlap, as an example, is deliberately unsupported.
+
+Curated corpus - restrictions and allergens come from the three sources listed above; the system supports exactly this set. Extending the corpus is a *data* change (AllergyRegistry / DietaryRestrictionRegistry), not a *code* change.
+
+Hardware constraint - the model is small (~2.2 GB, Q4_K_M) so it fits on a 4 GB GPU. A larger model causes VRAM oversubscription and thrashing; the model choice is driven by the target hardware.
